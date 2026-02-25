@@ -77,7 +77,8 @@ export async function GET(req: Request) {
   const smsDeliveredRate = sent === 0 ? null : delivered / sent;
   const surveyResponseRate = delivered === 0 ? null : responseCount / delivered;
 
-  const requestById = new Map<string, NonNullable<typeof requests>[number]>();
+  type RequestRow = { id: unknown; sent_at: unknown; delivered_at: unknown; delivery_status: unknown };
+  const requestById = new Map<string, RequestRow>();
   for (const r of requests ?? []) {
     requestById.set(String(r.id), r);
   }
